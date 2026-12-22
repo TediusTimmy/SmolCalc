@@ -431,6 +431,9 @@ namespace Engine
          default:
             result += buildToken.text;
             break;
+         case Input::IDENTIFIER:
+            result += "@" + buildToken.text;
+            break;
          case Input::CELL_REFERENCE:
             temp = Engine::ShuntingYard::cellref(buildToken, src_col, src_row);
             result += temp->toString(dest_col, dest_row, true);
