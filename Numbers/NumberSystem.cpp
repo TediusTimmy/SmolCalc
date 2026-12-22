@@ -38,6 +38,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "mpfr_NumberSystem.h"
 #include "DAPFP_NumberSystem.h"
 #include "x16cell_NumberSystem.h"
+#include "libdecfloat_NumberSystem.h"
 
 BCNum_NumberSystem system0;
 libdecmath_NumberSystem system1;
@@ -47,6 +48,7 @@ libmpdec_NumberSystem system4;
 mpfr_NumberSystem system5;
 DAPFP_NumberSystem system6;
 x16cell_NumberSystem system7;
+libdecfloat_NumberSystem system8;
 
 NumberSystem* NumberSystem::currentNumberSystem = nullptr;
 NumberSystem_Round_Mode NumberSystem::currentRoundMode = ROUND_TIES_EVEN;
@@ -91,6 +93,10 @@ void NumberSystem::setCurrentNumberSystem(NumberSystem_System system)
    case X16CELL_NUMBER_SYSTEM:
       currentNumberSystem = &system7;
       currentRoundMode = ROUND_ZERO;
+      break;
+   case LIBDECFLOAT_NUMBER_SYSTEM:
+      currentNumberSystem = &system8;
+      system8.setRoundMode(currentRoundMode);
       break;
     }
  }

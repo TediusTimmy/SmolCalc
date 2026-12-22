@@ -69,7 +69,7 @@ obj/libbcnum/Fixed.o: Numbers/BCNum/Fixed.cpp | obj/libbcnum
 	$(CCP) $(CFLAGS) -c -o obj/libbcnum/Fixed.o Numbers/BCNum/Fixed.cpp
 
 
-lib/libdecmath.a: obj/libdecmath/dm_double.o obj/libdecmath/dm_muldiv.o obj/libdecmath/dm_double_pretty.o | lib
+lib/libdecmath.a: obj/libdecmath/dm_double.o obj/libdecmath/dm_muldiv.o obj/libdecmath/dm_double_pretty.o obj/libdecmath/dm_float.o | lib
 	ar -rsc lib/libdecmath.a obj/libdecmath/*.o
 
 obj/libdecmath/dm_double.o: Numbers/libdecmath/dm_double.c | obj/libdecmath
@@ -80,6 +80,9 @@ obj/libdecmath/dm_muldiv.o: Numbers/libdecmath/dm_muldiv.c | obj/libdecmath
 
 obj/libdecmath/dm_double_pretty.o: Numbers/libdecmath/dm_double_pretty.c | obj/libdecmath
 	$(CC) $(CFLAGS) -c -o obj/libdecmath/dm_double_pretty.o Numbers/libdecmath/dm_double_pretty.c
+
+obj/libdecmath/dm_float.o: Numbers/libdecmath/dm_float.c | obj/libdecmath
+	$(CC) $(CFLAGS) -c -o obj/libdecmath/dm_float.o Numbers/libdecmath/dm_float.c
 
 
 lib/libmpdec.a: obj/libmpdec/basearith.o obj/libmpdec/constants.o obj/libmpdec/context.o obj/libmpdec/convolute.o obj/libmpdec/crt.o obj/libmpdec/difradix2.o obj/libmpdec/fnt.o obj/libmpdec/fourstep.o obj/libmpdec/io.o obj/libmpdec/mpalloc.o obj/libmpdec/mpdecimal.o obj/libmpdec/mpsignal.o obj/libmpdec/numbertheory.o obj/libmpdec/sixstep.o obj/libmpdec/transpose.o
@@ -131,7 +134,7 @@ obj/libmpdec/transpose.o: external/libmpdec/transpose.c | obj/libmpdec
 	$(CC) $(LIBMPDEC_FLAGS) -c -o obj/libmpdec/transpose.o external/libmpdec/transpose.c
 
 
-lib/NumLib.a: obj/NumLib/NumberHolder.o obj/NumLib/NumberSystem.o obj/NumLib/BCNum_NumberSystem.o obj/NumLib/libdecmath_NumberSystem.o obj/NumLib/SlowFloat_NumberSystem.o obj/NumLib/SlowFloat.o obj/NumLib/double_NumberSystem.o obj/NumLib/libmpdec_NumberSystem.o obj/NumLib/mpfr_NumberSystem.o obj/NumLib/Float.o obj/NumLib/FloatFixed.o obj/NumLib/DAPFP_NumberSystem.o obj/NumLib/floats.o obj/NumLib/x16cell_NumberSystem.o | lib
+lib/NumLib.a: obj/NumLib/NumberHolder.o obj/NumLib/NumberSystem.o obj/NumLib/BCNum_NumberSystem.o obj/NumLib/libdecmath_NumberSystem.o obj/NumLib/SlowFloat_NumberSystem.o obj/NumLib/SlowFloat.o obj/NumLib/double_NumberSystem.o obj/NumLib/libmpdec_NumberSystem.o obj/NumLib/mpfr_NumberSystem.o obj/NumLib/Float.o obj/NumLib/FloatFixed.o obj/NumLib/DAPFP_NumberSystem.o obj/NumLib/floats.o obj/NumLib/x16cell_NumberSystem.o obj/NumLib/libdecfloat_NumberSystem.o | lib
 	ar -rsc lib/NumLib.a obj/NumLib/*.o
 
 obj/NumLib/NumberHolder.o: Numbers/NumberHolder.cpp | obj/NumLib
@@ -175,6 +178,9 @@ obj/NumLib/floats.o: Numbers/x16cell/floats.c | obj/NumLib
 
 obj/NumLib/x16cell_NumberSystem.o: Numbers/x16cell_NumberSystem.cpp | obj/NumLib
 	$(CCP) $(CFLAGS) -c -o obj/NumLib/x16cell_NumberSystem.o Numbers/x16cell_NumberSystem.cpp
+
+obj/NumLib/libdecfloat_NumberSystem.o: Numbers/libdecfloat_NumberSystem.cpp | obj/NumLib
+	$(CCP) $(CFLAGS) -c -o obj/NumLib/libdecfloat_NumberSystem.o Numbers/libdecfloat_NumberSystem.cpp
 
 
 lib/backwards.a: obj/Backwards/CallingContext.o obj/Backwards/ConstantsSingleton.o obj/Backwards/Expression.o obj/Backwards/Statement.o obj/Backwards/StdLib.o obj/Backwards/BufferedGenericInput.o obj/Backwards/Lexer.o obj/Backwards/LineBufferedStreamInput.o obj/Backwards/StringInput.o obj/Backwards/ContextBuilder.o obj/Backwards/DebuggerHook.o obj/Backwards/Eval.o obj/Backwards/Parser.o obj/Backwards/SymbolTable.o obj/Backwards/ArrayValue.o obj/Backwards/CellRangeValue.o obj/Backwards/CellRefValue.o obj/Backwards/DictionaryValue.o obj/Backwards/FloatValue.o obj/Backwards/FunctionValue.o obj/Backwards/NilValue.o obj/Backwards/StringValue.o obj/Backwards/ValueType.o | lib

@@ -113,6 +113,11 @@ int main (int argc, char ** argv)
          NumberSystem::setCurrentNumberSystem(X16CELL_NUMBER_SYSTEM);
          ++file;
        }
+      else if (std::string("-8") == argv[file])
+       {
+         NumberSystem::setCurrentNumberSystem(LIBDECFLOAT_NUMBER_SYSTEM);
+         ++file;
+       }
     }
    if (nullptr == &NumberSystem::getCurrentNumberSystem())
     {
