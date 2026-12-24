@@ -205,6 +205,15 @@ TEST(EngineTests, testSpreadSheet_ExceptionCases)
 
    EXPECT_NO_THROW(shet.computeCell(context, 1U, 1U));
 
+   shet.initCellAt(2U, 2U);
+
+   cell = shet.getCellAt(2U, 2U);
+   cell->type = Forwards::Engine::LABEL;
+   cell->value = "\"Hello";
+
+   EXPECT_NO_THROW(shet.computeCell(context, 2U, 2U));
+   cell = shet.getCellAt(1U, 1U);
+
     {
       Backwards::Engine::Scope global;
       context.globalScope = &global;
@@ -919,4 +928,5 @@ TEST(EngineTests, reinterpretTests)
    EXPECT_EQ("A2+5", Forwards::Engine::SpreadSheet::reinterpret("A1+5", 0, 0, 0, 1));
    EXPECT_EQ("\"Hello\"&A2", Forwards::Engine::SpreadSheet::reinterpret("\"Hello\"&A1", 0, 0, 0, 1));
    EXPECT_EQ("_Hello+B1", Forwards::Engine::SpreadSheet::reinterpret("_Hello+A1", 0, 0, 1, 0));
+   EXPECT_EQ("@HELLO()+B1", Forwards::Engine::SpreadSheet::reinterpret("@Hello()+A1", 0, 0, 1, 0));
  }
